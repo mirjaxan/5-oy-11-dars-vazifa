@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Announcements</title>
+</head>
+<body>
+    <h1>Announcements</h1>
+    <a href="{% url 'announcement_create' %}">Create New Announcement</a>
+    <ul>
+    {% for announcement in announcements %}
+        <li>
+            <h2><a href="{% url 'announcement_detail' announcement.pk %}">{{ announcement.title }}</a></h2>
+            <p>{{ announcement.content|truncatechars:100 }}</p>
+            <small>Created: {{ announcement.created_at }}</small>
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

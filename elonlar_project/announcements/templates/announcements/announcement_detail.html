@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ announcement.title }}</title>
+</head>
+<body>
+    <h1>{{ announcement.title }}</h1>
+    <p>{{ announcement.content }}</p>
+    <small>Created: {{ announcement.created_at }} | Updated: {{ announcement.updated_at }}</small>
+    <br><br>
+    <a href="{% url 'announcement_update' announcement.pk %}">Edit</a> |
+    <a href="{% url 'announcement_delete' announcement.pk %}">Delete</a> |
+    <a href="{% url 'announcement_list' %}">Back to List</a>
+</body>
+</html>
